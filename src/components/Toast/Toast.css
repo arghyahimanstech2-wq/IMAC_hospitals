@@ -1,0 +1,17 @@
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 0);
+  background: var(--forest);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font: 500 14px var(--font-poppins), sans-serif;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  z-index: 200;
+  border: 1px solid rgba(191,161,97,.4);
+  max-width: 90vw;
+  text-align: center;
+}

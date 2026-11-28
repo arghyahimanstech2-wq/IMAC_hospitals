@@ -1,0 +1,51 @@
+/* How It Works / Steps Section */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  position: relative;
+}
+
+.steps:before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 34px;
+  border-top: 2px dashed rgba(191,161,97,.7);
+  z-index: 0;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.step .n {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--ochre);
+  font: 600 22px var(--font-poppins), sans-serif;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 6px solid var(--ivory);
+  position: relative;
+}
+
+.sec.white .step .n { border-color: #fff; }
+.sec.mist .step .n { border-color: var(--mist); }
+
+.step p {
+  font-size: 14.5px;
+  color: #5a625d;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps:before { display: none; }
+}

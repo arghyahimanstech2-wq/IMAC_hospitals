@@ -1,0 +1,61 @@
+/* Why Choose Us / Split & Features */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.feat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 28px;
+  margin-top: 34px;
+}
+
+.feat div {
+  display: flex;
+  gap: 14px;
+}
+
+.feat .ib {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  margin: 0;
+  background: var(--forest);
+  color: var(--ochre);
+  flex-shrink: 0;
+}
+
+.feat h4 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.feat p {
+  font-size: 14px;
+  color: #5a625d;
+}
+
+.imgstack {
+  position: relative;
+}
+
+.imgstack .ph:nth-child(2) {
+  position: absolute;
+  width: 48%;
+  right: -24px;
+  bottom: -34px;
+  border: 8px solid var(--ivory);
+  box-shadow: var(--sh);
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .feat { grid-template-columns: 1fr; }
+  .imgstack .ph:nth-child(2) { right: -6px; }
+}

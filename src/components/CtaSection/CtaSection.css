@@ -1,0 +1,45 @@
+/* CTA Banner */
+.cta {
+  background: var(--forest);
+  border-radius: 32px;
+  padding: 64px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--ivory);
+}
+
+.cta:after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -130px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  border: 60px solid rgba(0,153,153,.35);
+  pointer-events: none;
+}
+
+.cta h2 { color: #fff; }
+.cta p { color: #d6e2dc; margin-top: 12px; font-size: 17px; }
+.cta .btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .cta {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 38px 26px;
+  }
+  .cta .btns { justify-content: flex-start; }
+}

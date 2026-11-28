@@ -1,0 +1,51 @@
+/* Services Grid & Cards */
+.card {
+  background: #fff;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sh);
+}
+
+.card .body {
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card p {
+  font-size: 14.5px;
+  color: #555d58;
+  margin: 8px 0 16px;
+  line-height: 1.6;
+}
+
+.card .ph { border-radius: 0; }
+
+.ib {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--mist);
+  color: var(--turq);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+.card.f {
+  padding: 28px;
+  background: #fff;
+}
+
+.card.f p {
+  margin-bottom: 0;
+}

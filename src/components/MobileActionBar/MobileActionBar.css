@@ -1,0 +1,24 @@
+/* Mobile Quick Action Bar */
+.mbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mbar {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 60;
+    background: var(--forest);
+    padding: 10px;
+    gap: 8px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.15);
+  }
+
+  .mbar .btn {
+    flex: 1;
+    justify-content: center;
+    padding: 12px 6px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,16 @@
+/* Photo Mosaic */
+.mos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 190px;
+  gap: 16px;
+}
+
+.mos .ph { height: 100%; }
+.mos .a { grid-column: span 2; grid-row: span 2; }
+.mos .b { grid-row: span 2; }
+
+@media (max-width: 900px) {
+  .mos { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
+  .mos .a { grid-column: span 2; }
+}

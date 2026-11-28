@@ -1,0 +1,124 @@
+/* HubSpot-style In-Article Data & Comparison Table */
+.blog-table-container {
+  margin: 40px 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(21, 71, 52, 0.05);
+}
+
+.blog-table-header {
+  padding: 22px 28px 18px;
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+}
+
+.blog-table-tag {
+  display: inline-block;
+  font: 600 11.5px var(--font-poppins), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.blog-table-caption {
+  font-size: 19px;
+  color: var(--forest);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.blog-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14.5px;
+  min-width: 640px;
+}
+
+.blog-table th {
+  background: var(--forest);
+  color: #ffffff;
+  font: 600 13.5px var(--font-poppins), sans-serif;
+  letter-spacing: 0.02em;
+  padding: 16px 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+.blog-table th:last-child {
+  border-right: none;
+}
+
+.blog-table th.col-aspect {
+  width: 26%;
+  background: #0f3626;
+}
+
+.blog-table td {
+  padding: 16px 22px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  color: #333333;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.blog-table td:last-child {
+  border-right: none;
+}
+
+.blog-table td.col-aspect-cell {
+  font: 600 14px var(--font-poppins), sans-serif;
+  color: var(--forest);
+  background: rgba(234, 243, 242, 0.4);
+}
+
+.blog-table tbody tr:hover td {
+  background: rgba(248, 245, 236, 0.7);
+}
+
+.blog-table tbody tr:hover td.col-aspect-cell {
+  background: var(--mist);
+}
+
+.badge-yes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--turq);
+  color: #fff;
+  margin-right: 8px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.badge-yes svg.i {
+  width: 13px;
+  height: 13px;
+}
+
+.blog-table-footer {
+  padding: 12px 28px;
+  background: #faf8f5;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: #7a827d;
+}
+
+@media (max-width: 768px) {
+  .blog-table th, .blog-table td {
+    padding: 13px 16px;
+    font-size: 13.5px;
+  }
+}

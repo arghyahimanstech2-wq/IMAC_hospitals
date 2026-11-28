@@ -1,0 +1,341 @@
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import BlogTableOfContents from '@/components/BlogTableOfContents';
+import BlogTable from '@/components/BlogTable';
+import BlogAuthorBio from '@/components/BlogAuthorBio';
+import BlogShareBar from '@/components/BlogShareBar';
+import BlogCard from '@/components/BlogCard';
+import CtaSection from '@/components/CtaSection';
+import { IconClock, IconCheck, IconShield, IconPhone } from '@/components/Icons';
+import { BLOG_POSTS, getBlogPostBySlug, getRelatedPosts } from '@/data/blogData';
+import './singleBlog.css';
+
+export async function generateStaticParams() {
+  return BLOG_POSTS.map((post) => ({
+    slug: post.slug,
+  }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    return { title: 'Article Not Found | IMAC At Home' };
+  }
+
+  const postUrl = `https://imacathome.com/blog/${slug}`;
+
+  return {
+    title: `${post.title} | IMAC At Home Care Guide`,
+    description: post.excerpt,
+    alternates: {
+      canonical: postUrl,
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      url: postUrl,
+      type: 'article',
+      publishedTime: post.publishDate,
+      modifiedTime: post.updatedDate,
+      authors: [post.author?.name],
+      images: [
+        {
+          url: post.coverImage,
+          width: 1200,
+          height: 630,
+          alt: post.coverImageAlt || post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [post.coverImage],
+    },
+  };
+}
+
+export default async function SingleBlogPage({ params }) {
+  const { slug } = await params;
+  const post = await getBlogPostBySlug(slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  const relatedPosts = await getRelatedPosts(slug, 3);
+  const articleUrl = `https://imacathome.com/blog/${slug}`;
+
+  // Structured Data Schema (BlogPosting & BreadcrumbList)
+  const jsonLdArticle = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    image: post.coverImage,
+    datePublished: post.publishDate,
+    dateModified: post.updatedDate || post.publishDate,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: post.author?.name,
+      jobTitle: post.author?.role,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'IMAC At Home',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://imacathome.com/images/logo.png',
+      },
+    },
+  };
+
+  const jsonLdBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://imacathome.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: 'https://imacathome.com/blog',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title,
+        item: articleUrl,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
+
+      <article className="single-blog-article">
+        {/* Article Header & Hero */}
+        <header className="single-blog-header">
+          <div className="w blog-narrow">
+            {/* Breadcrumb Navigation */}
+            <div className="crumb">
+              <Link href="/">Home</Link> &nbsp;/&nbsp; <Link href="/blog">Blog</Link> &nbsp;/&nbsp; <b>{post.title}</b>
+            </div>
+
+            <div className="single-blog-badge-row">
+              <span className="blog-pill">{post.category}</span>
+              <span className="blog-read-time">
+                <IconClock />
+                {post.readTime}
+              </span>
+            </div>
+
+            <h1 className="single-blog-h1">{post.title}</h1>
+
+            {post.subtitle && (
+              <p className="single-blog-subtitle">{post.subtitle}</p>
+            )}
+
+            {/* Author Bar */}
+            <div className="single-blog-author-strip">
+              <div className="single-blog-author-meta">
+                {post.author?.avatar && (
+                  <div className="blog-avatar-wrap">
+                    <Image
+                      src={post.author.avatar}
+                      alt={post.author.name}
+                      width={46}
+                      height={46}
+                      className="blog-avatar-img"
+                    />
+                  </div>
+                )}
+                <div>
+                  <div className="single-blog-author-name">
+                    Written by <strong>{post.author?.name}</strong>
+                  </div>
+                  <div className="single-blog-date-line">
+                    Published on {post.publishDate}
+                    {post.updatedDate && ` · Updated on ${post.updatedDate}`}
+                  </div>
+                </div>
+              </div>
+
+              {post.reviewer && (
+                <div className="single-blog-review-badge">
+                  <IconShield />
+                  <span>
+                    Fact-Checked by <b>{post.reviewer.name}</b>
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Social Share Bar */}
+            <BlogShareBar title={post.title} url={articleUrl} />
+          </div>
+        </header>
+
+        {/* Featured Image */}
+        <div className="w blog-narrow single-blog-featured-img-wrap">
+          <div className="single-blog-featured-img">
+            <Image
+              src={post.coverImage}
+              alt={post.coverImageAlt || post.title}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 860px"
+              style={{ objectFit: 'cover' }}
+            />
+          </div>
+          {post.coverImageAlt && (
+            <figcaption className="single-blog-img-caption">
+              {post.coverImageAlt}
+            </figcaption>
+          )}
+        </div>
+
+        {/* Article Body Content */}
+        <div className="w blog-narrow single-blog-content-container">
+          {/* Key Takeaways Box (HubSpot Summary Style) */}
+          {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+            <aside className="blog-key-takeaways">
+              <div className="blog-takeaways-header">
+                <span className="blog-takeaways-icon">💡</span>
+                <h3>Key Takeaways &amp; Executive Summary</h3>
+              </div>
+              <ul className="blog-takeaways-list">
+                {post.keyTakeaways.map((point, idx) => (
+                  <li key={idx}>
+                    <IconCheck />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
+          {/* HubSpot-style In-page Table of Contents */}
+          <BlogTableOfContents items={post.tableOfContents} />
+
+          {/* Structured Sections */}
+          <div className="single-blog-prose">
+            {post.contentSections?.map((section) => (
+              <section key={section.id} id={section.id} className="single-blog-section">
+                <h2>{section.heading}</h2>
+
+                {section.paragraphs?.map((p, pIdx) => (
+                  <p key={pIdx}>{p}</p>
+                ))}
+
+                {section.bulletPoints && (
+                  <ul className="blog-prose-list">
+                    {section.bulletPoints.map((item, bIdx) => (
+                      <li key={bIdx}>
+                        <IconCheck />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {section.checklist && (
+                  <div className="blog-diagnostic-card">
+                    <h4>Clinical Decision Checklist</h4>
+                    <div className="blog-diagnostic-items">
+                      {section.checklist.map((item, cIdx) => (
+                        <div key={cIdx} className="blog-diagnostic-row">
+                          <div className="blog-diagnostic-q">
+                            <strong>Q: {item.q}</strong>
+                          </div>
+                          <div className="blog-diagnostic-a">
+                            <span>{item.a}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            ))}
+
+            {/* In-Article Comparison / Data Table */}
+            {post.tableData && (
+              <section id="comparison-table" className="single-blog-section">
+                <h2>Comparison Table</h2>
+                <BlogTable tableData={post.tableData} />
+              </section>
+            )}
+
+            {/* In-Content Callout Box */}
+            <div className="blog-prose-callout">
+              <div className="blog-callout-icon">📞</div>
+              <div className="blog-callout-content">
+                <h4>Need Immediate Care Coordination in Mumbai?</h4>
+                <p>
+                  Our senior clinical team is available 24×7 to assess your patient’s condition and match verified caregivers within hours across Thane, Andheri, Mumbai, Navi Mumbai, and Panvel.
+                </p>
+                <Link href="/contact" className="btn s sm" style={{ marginTop: 10 }}>
+                  <IconPhone />
+                  Book free assessment
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Share Bar */}
+          <BlogShareBar title={post.title} url={articleUrl} />
+
+          {/* Author Bio Box */}
+          <BlogAuthorBio author={post.author} reviewer={post.reviewer} />
+        </div>
+      </article>
+
+      {/* Related Posts Grid */}
+      {relatedPosts.length > 0 && (
+        <section className="sec mist">
+          <div className="w">
+            <div className="head c">
+              <span className="eyebrow">Continue Reading</span>
+              <h2>Related Clinical Guides</h2>
+            </div>
+
+            <div className="grid g3">
+              {relatedPosts.map((rPost) => (
+                <BlogCard key={rPost.id} post={rPost} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Care Consultation CTA Banner */}
+      <CtaSection
+        title="Looking for verified nurses or attendants at home?"
+        subtitle="Speak directly with our clinical care coordinators for tailored care plans and upfront pricing."
+      />
+    </>
+  );
+}

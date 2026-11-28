@@ -1,0 +1,163 @@
+import React from 'react';
+import '@/components/ServicesGrid/ServicesGrid.css';
+import InnerHero from '@/components/InnerHero';
+import CallbackForm from '@/components/CallbackForm';
+import PhotoMosaic from '@/components/PhotoMosaic';
+import AreaLinksSection from '@/components/AreaLinksSection';
+import FaqSection from '@/components/FaqSection';
+import CtaSection from '@/components/CtaSection';
+import JsonLd from '@/components/JsonLd';
+import { IconFile, IconTruck, IconShield } from '@/components/Icons';
+import { SERVICE_DETAILS, FAQS, getImageUrl } from '@/data/siteData';
+
+const data = SERVICE_DETAILS[2]; // Equipment
+
+export const metadata = {
+  title: 'Medical Equipment on Rent in Mumbai — Hospital Beds, Oxygen, BiPAP | IMAC',
+  description: 'Rent hospital beds (manual & electric), oxygen concentrators, BiPAP/CPAP, patient monitors and wheelchairs in Mumbai, Thane & Navi Mumbai. Rapid home delivery & setup.',
+  keywords: [
+    'hospital bed on rent mumbai',
+    'oxygen concentrator rental thane',
+    'bipap machine on rent mumbai',
+    'medical equipment on rent navi mumbai',
+    'wheelchair rental mumbai',
+    'air mattress on rent mumbai'
+  ],
+  alternates: {
+    canonical: 'https://imacathome.com/equipment',
+  },
+};
+
+export default function EquipmentPage() {
+  return (
+    <>
+      <JsonLd
+        type="Service"
+        serviceName="Medical Equipment on Rent"
+        serviceDescription="Prompt delivery, sanitised inspection, and professional installation of hospital beds, oxygen concentrators, BiPAP/CPAP, and patient monitors at home."
+      />
+      <JsonLd
+        type="FAQPage"
+        faqItems={FAQS.equipment}
+      />
+
+      <InnerHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services', href: '/#services' },
+          { label: 'Equipment at Home' }
+        ]}
+        eyebrow={data.eyebrow}
+        title={data.heroH1}
+        lead={data.heroLead}
+        chips={data.chips}
+        imageKey={data.imageKey}
+      />
+
+      {/* Equipment Catalogue Grid */}
+      <section className="sec white">
+        <div className="w">
+          <div className="head c">
+            <span className="eyebrow">Catalogue</span>
+            <h2>Equipment for every recovery need</h2>
+          </div>
+
+          <div className="grid g4">
+            {data.catalogue?.map((item, idx) => (
+              <div key={idx} className="card">
+                <div className="ph r32">
+                  <img
+                    src={getImageUrl(item.key, 600)}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="body">
+                  <h3>{item.title}</h3>
+                  <p style={{ marginBottom: 12 }}>{item.desc}</p>
+                  <span className="quote" style={{ fontSize: 14 }}>Rental on request</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Booking Form */}
+      <section className="sec mist">
+        <div className="w split">
+          <div>
+            <span className="eyebrow">Rent equipment</span>
+            <h2>Tell us what you need</h2>
+            <p className="lead" style={{ marginTop: 14 }}>
+              Share the required equipment model and your locality. We confirm availability, express delivery slot, and setup assistance.
+            </p>
+          </div>
+          <div>
+            <CallbackForm
+              title="Rent equipment"
+              defaultService="Equipment on rent"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Rental Made Simple */}
+      <section className="sec">
+        <div className="w">
+          <div className="head c">
+            <span className="eyebrow">Rental made simple</span>
+            <h2>Delivered, set up and supported</h2>
+          </div>
+
+          <div className="grid g3">
+            <div className="card f">
+              <div className="ib">
+                <IconFile />
+              </div>
+              <h3>Clear rental terms</h3>
+              <p>Rental period, refundable deposit and ID proof explained upfront.</p>
+            </div>
+
+            <div className="card f">
+              <div className="ib">
+                <IconTruck />
+              </div>
+              <h3>Delivery &amp; pickup</h3>
+              <p>Delivery, setup demo and pickup on request across our service areas.</p>
+            </div>
+
+            <div className="card f">
+              <div className="ib">
+                <IconShield />
+              </div>
+              <h3>Hygiene &amp; support</h3>
+              <p>Sanitised, tested units with a dedicated patient support line.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mosaic */}
+      <PhotoMosaic
+        imageKeys={data.mosaic || []}
+        eyebrow="Care that fits your home"
+        title="Equipment, set up and supported"
+        bgClass="white"
+      />
+
+      <AreaLinksSection bgClass="" />
+
+      {/* FAQ */}
+      <FaqSection
+        items={FAQS.equipment}
+        title="Equipment rental — questions answered"
+      />
+
+      <CtaSection
+        title="Need equipment today?"
+        paragraph="Call us right now and we will confirm stock availability in your area."
+      />
+    </>
+  );
+}

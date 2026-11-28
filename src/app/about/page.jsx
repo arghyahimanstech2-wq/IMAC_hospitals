@@ -1,0 +1,131 @@
+import React from 'react';
+import '@/components/WhyChooseUs/WhyChooseUs.css';
+import InnerHero from '@/components/InnerHero';
+import PhotoMosaic from '@/components/PhotoMosaic';
+import CtaSection from '@/components/CtaSection';
+import JsonLd from '@/components/JsonLd';
+import { IconHeart, IconStar, IconShield, IconStethoscope, IconUsers } from '@/components/Icons';
+
+export const metadata = {
+  title: 'About Us — Compassionate Home Healthcare | IMAC At Home',
+  description: 'Learn about IMAC At Home. Our mission is to make quality, dignified home healthcare accessible across Mumbai, Thane, Navi Mumbai and Panvel.',
+  alternates: {
+    canonical: 'https://imacathome.com/about',
+  },
+};
+
+export default function AboutPage() {
+  const values = [
+    {
+      icon: <IconHeart />,
+      title: 'Mission',
+      desc: 'Make quality home healthcare accessible, trustworthy and dignified.'
+    },
+    {
+      icon: <IconStar />,
+      title: 'Vision',
+      desc: 'Be the most dependable home-care partner for families in the region.'
+    },
+    {
+      icon: <IconShield />,
+      title: 'Values',
+      desc: 'Compassion, reliability and transparency in everything we do.'
+    }
+  ];
+
+  const standards = [
+    {
+      icon: <IconShield />,
+      title: 'Verification',
+      desc: 'Checks before every placement.'
+    },
+    {
+      icon: <IconStethoscope />,
+      title: 'Training',
+      desc: 'Caregivers trained for home settings.'
+    },
+    {
+      icon: <IconUsers />,
+      title: 'Coordinator',
+      desc: 'One accountable contact.'
+    },
+    {
+      icon: <IconHeart />,
+      title: 'Replacement',
+      desc: 'If you are not satisfied.'
+    }
+  ];
+
+  return (
+    <>
+      <JsonLd
+        type="MedicalBusiness"
+        serviceName="About IMAC At Home"
+        serviceDescription="Professional home healthcare provider in Mumbai Metropolitan Region providing verified nurses, attendants, ICU setup and medical equipment."
+      />
+
+      <InnerHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About us' }
+        ]}
+        eyebrow="About IMAC At Home"
+        title="Care that comes home"
+        lead="IMAC At Home brings professional, compassionate healthcare to families in the comfort of their own homes — with verified caregivers, transparent pricing and a coordinator who stays accountable."
+        imageKey="n4"
+      />
+
+      {/* Mission / Vision / Values */}
+      <section className="sec white">
+        <div className="w">
+          <div className="grid g3">
+            {values.map((v, i) => (
+              <div key={i} className="card f">
+                <div className="ib">
+                  {v.icon}
+                </div>
+                <h3>{v.title}</h3>
+                <p>{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Photo Mosaic */}
+      <PhotoMosaic
+        imageKeys={['mn1', 'doc1', 'mn2', 'cg2', 'fam1', 'phy3']}
+        eyebrow="The people behind IMAC"
+        title="Caregivers, nurses and doctors who care"
+        bgClass="mist"
+      />
+
+      {/* Our Standards */}
+      <section className="sec white">
+        <div className="w">
+          <div className="head c">
+            <span className="eyebrow">Our standards</span>
+            <h2>What you can expect from us</h2>
+          </div>
+
+          <div className="grid g4">
+            {standards.map((s, i) => (
+              <div key={i} className="card f">
+                <div className="ib">
+                  {s.icon}
+                </div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaSection
+        title="Let’s care for your family"
+        paragraph="Speak to our care coordinators today for a free assessment and personalised care plan."
+      />
+    </>
+  );
+}

@@ -1,0 +1,103 @@
+/* HubSpot-style Table of Contents */
+.blog-toc-card {
+  background: var(--ivory);
+  border: 1px solid rgba(21, 71, 52, 0.16);
+  border-left: 4px solid var(--turq);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin: 36px 0;
+  box-shadow: 0 4px 20px rgba(21, 71, 52, 0.04);
+}
+
+.blog-toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+.blog-toc-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blog-toc-badge {
+  font: 600 11px var(--font-poppins), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.blog-toc-title {
+  font-size: 20px;
+  color: var(--forest);
+  margin: 0;
+}
+
+.blog-toc-toggle-btn {
+  background: #fff;
+  border: 1px solid var(--line);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--forest);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.blog-toc-toggle-btn.open {
+  transform: rotate(180deg);
+}
+
+.blog-toc-toggle-btn svg.i {
+  width: 16px;
+  height: 16px;
+}
+
+.blog-toc-list-wrap {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(21, 71, 52, 0.15);
+}
+
+.blog-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.blog-toc-item {
+  margin: 0;
+}
+
+.blog-toc-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 500 15px var(--font-inter), sans-serif;
+  color: var(--forest);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 2px 0;
+}
+
+.blog-toc-link:hover {
+  color: var(--turq);
+  transform: translateX(4px);
+}
+
+.blog-toc-num {
+  font: 600 13px var(--font-poppins), sans-serif;
+  color: var(--ochre);
+  flex-shrink: 0;
+}
+
+.blog-toc-text {
+  line-height: 1.45;
+}

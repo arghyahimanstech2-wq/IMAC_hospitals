@@ -1,0 +1,37 @@
+/* Inner Page Hero Banner */
+.ph-hero {
+  padding: 56px 0 84px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ph-hero:before {
+  content: "";
+  position: absolute;
+  left: -200px;
+  top: -260px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: var(--mist);
+  z-index: 0;
+}
+
+.ph-hero .w {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.ph-hero h1 { font-size: clamp(32px, 4vw, 48px); }
+.ph-hero .lead { margin: 18px 0 28px; }
+
+@media (max-width: 900px) {
+  .ph-hero .w {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
