@@ -21,4 +21,10 @@
     padding: 12px 6px;
     font-size: 13px;
   }
+
+  /* Hide quick action bar when mobile navigation overlay is open */
+  body:has(header.nav.open) .mbar,
+  header.nav.open ~ * .mbar {
+    display: none !important;
+  }
 }

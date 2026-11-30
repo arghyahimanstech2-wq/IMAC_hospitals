@@ -40,7 +40,7 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 14.5px;
-  min-width: 640px;
+  min-width: 540px;
 }
 
 .blog-table th {
@@ -53,9 +53,7 @@
   vertical-align: middle;
 }
 
-.blog-table th:last-child {
-  border-right: none;
-}
+.blog-table th:last-child { border-right: none; }
 
 .blog-table th.col-aspect {
   width: 26%;
@@ -71,9 +69,7 @@
   vertical-align: top;
 }
 
-.blog-table td:last-child {
-  border-right: none;
-}
+.blog-table td:last-child { border-right: none; }
 
 .blog-table td.col-aspect-cell {
   font: 600 14px var(--font-poppins), sans-serif;
@@ -81,13 +77,8 @@
   background: rgba(234, 243, 242, 0.4);
 }
 
-.blog-table tbody tr:hover td {
-  background: rgba(248, 245, 236, 0.7);
-}
-
-.blog-table tbody tr:hover td.col-aspect-cell {
-  background: var(--mist);
-}
+.blog-table tbody tr:hover td { background: rgba(248, 245, 236, 0.7); }
+.blog-table tbody tr:hover td.col-aspect-cell { background: var(--mist); }
 
 .badge-yes {
   display: inline-flex;
@@ -103,10 +94,7 @@
   vertical-align: middle;
 }
 
-.badge-yes svg.i {
-  width: 13px;
-  height: 13px;
-}
+.badge-yes svg.i { width: 13px; height: 13px; }
 
 .blog-table-footer {
   padding: 12px 28px;
@@ -116,9 +104,38 @@
   color: #7a827d;
 }
 
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .blog-table-header { padding: 18px 22px 15px; }
+  .blog-table-caption { font-size: 17px; }
+  .blog-table th, .blog-table td { padding: 14px 18px; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
 @media (max-width: 768px) {
-  .blog-table th, .blog-table td {
-    padding: 13px 16px;
-    font-size: 13.5px;
-  }
+  .blog-table-container { margin: 32px 0; border-radius: 14px; }
+  .blog-table-header { padding: 16px 20px 13px; }
+  .blog-table-caption { font-size: 16px; }
+  .blog-table th, .blog-table td { padding: 13px 16px; font-size: 13.5px; }
+  .blog-table-footer { padding: 10px 20px; font-size: 12px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .blog-table-container { margin: 26px 0; border-radius: 12px; }
+  .blog-table-header { padding: 14px 18px 12px; }
+  .blog-table th, .blog-table td { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .blog-table-caption { font-size: 15px; }
+  .blog-table th, .blog-table td { padding: 11px 12px; font-size: 12.5px; }
+  .blog-table-footer { padding: 8px 14px; font-size: 11.5px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .blog-table th, .blog-table td { padding: 10px 11px; font-size: 12px; }
+  .blog-table-caption { font-size: 14.5px; }
 }

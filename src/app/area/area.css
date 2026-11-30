@@ -21,3 +21,31 @@
   background: var(--forest);
   color: #fff;
 }
+
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .areasel { gap: 7px; margin-bottom: 20px; }
+  .areasel button { padding: 8px 18px; font-size: 13.5px; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .areasel button { padding: 8px 16px; font-size: 13px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .areasel { gap: 6px; margin-bottom: 16px; }
+  .areasel button { padding: 7px 14px; font-size: 13px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .areasel button { padding: 7px 12px; font-size: 12.5px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .areasel { gap: 5px; }
+  .areasel button { padding: 6px 11px; font-size: 12px; }
+}

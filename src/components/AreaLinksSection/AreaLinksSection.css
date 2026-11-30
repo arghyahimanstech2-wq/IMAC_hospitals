@@ -27,8 +27,50 @@
 }
 
 .area h3 { font-size: 17px; }
-.area p { font-size: 13px; color: #6b736e; margin-top: 4px; }
+.area p  { font-size: 13px; color: #6b736e; margin-top: 4px; }
 
+/* ---- Tablet: 769px – 900px ---- */
 @media (max-width: 900px) {
-  .areas { grid-template-columns: 1fr 1fr; }
+  .areas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .area { padding: 18px 16px; border-radius: 14px; }
+  .area h3 { font-size: 16px; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .areas {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .area { padding: 16px 14px; border-radius: 12px; }
+  .area h3 { font-size: 15.5px; }
+  .area p  { font-size: 12.5px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .areas { gap: 10px; }
+  .area { padding: 14px 12px; }
+  .area svg.i { width: 20px; height: 20px; margin-bottom: 10px; }
+  .area:hover { transform: none; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .areas {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .area { padding: 14px 12px; border-radius: 10px; }
+  .area h3 { font-size: 15px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .area { padding: 12px 10px; }
+  .area h3 { font-size: 14px; }
+  .area p  { font-size: 12px; }
 }

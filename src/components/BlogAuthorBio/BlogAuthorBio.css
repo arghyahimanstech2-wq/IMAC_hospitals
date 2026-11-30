@@ -33,23 +33,9 @@
   margin-bottom: 4px;
 }
 
-.blog-author-name {
-  font-size: 20px;
-  color: var(--forest);
-  margin-bottom: 2px;
-}
-
-.blog-author-role {
-  font: 500 13.5px var(--font-inter), sans-serif;
-  color: var(--turq);
-  margin-bottom: 12px;
-}
-
-.blog-author-desc {
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: #555d58;
-}
+.blog-author-name { font-size: 20px; color: var(--forest); margin-bottom: 2px; }
+.blog-author-role { font: 500 13.5px var(--font-inter), sans-serif; color: var(--turq); margin-bottom: 12px; }
+.blog-author-desc { font-size: 14.5px; line-height: 1.6; color: #555d58; }
 
 .blog-reviewer-box {
   margin-top: 24px;
@@ -71,10 +57,7 @@
   flex-shrink: 0;
 }
 
-.blog-reviewer-icon svg.i {
-  width: 18px;
-  height: 18px;
-}
+.blog-reviewer-icon svg.i { width: 18px; height: 18px; }
 
 .blog-reviewer-text {
   font-size: 13.5px;
@@ -83,13 +66,47 @@
   flex-direction: column;
 }
 
-.blog-reviewer-text strong {
-  color: var(--forest);
-  font-weight: 600;
+.blog-reviewer-text strong { color: var(--forest); font-weight: 600; }
+
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .blog-author-bio-card { padding: 26px; margin: 40px 0; }
+  .blog-author-bio-avatar { width: 68px; height: 68px; }
+  .blog-author-name { font-size: 18px; }
 }
 
-@media (max-width: 640px) {
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .blog-author-bio-card { padding: 22px; border-radius: 16px; }
+  .blog-author-bio-avatar { width: 62px; height: 62px; }
+  .blog-author-name { font-size: 17px; }
+  .blog-author-role { font-size: 13px; }
+  .blog-author-desc { font-size: 14px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .blog-author-bio-card { padding: 20px; margin: 32px 0; border-radius: 14px; }
+  .blog-author-bio-main { gap: 16px; }
+  .blog-author-bio-avatar { width: 56px; height: 56px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .blog-author-bio-card { padding: 18px; }
   .blog-author-bio-main {
     flex-direction: column;
+    gap: 14px;
   }
+  .blog-author-bio-avatar { width: 52px; height: 52px; }
+  .blog-author-name  { font-size: 16px; }
+  .blog-reviewer-box { gap: 12px; margin-top: 20px; padding-top: 16px; }
+  .blog-reviewer-text { font-size: 13px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .blog-author-bio-card { padding: 16px; margin: 28px 0; }
+  .blog-author-desc { font-size: 13.5px; }
+  .blog-reviewer-icon { width: 32px; height: 32px; }
 }

@@ -106,13 +106,97 @@
   height: 44px;
 }
 
+/* ---- Tablet: 769px – 900px ---- */
 @media (max-width: 900px) {
-  .hero { padding: 40px 0 110px; }
+  .hero {
+    padding: 44px 0 100px;
+  }
   .hero .w {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 40px;
   }
-  .heroimg { max-width: 420px; margin: 0 auto; }
+  .heroimg {
+    max-width: 420px;
+    margin: 0 auto;
+  }
   .float.a { left: -8px; }
   .float.b { right: -8px; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 36px 0 90px;
+  }
+  .heroimg {
+    max-width: 380px;
+  }
+  .float {
+    padding: 11px 14px;
+    font-size: 13px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+  .float .ib {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .float small { font-size: 11px; }
+  .pulse {
+    width: 84px;
+    height: 84px;
+    right: 20px;
+    bottom: -20px;
+  }
+  .pulse svg.i { width: 36px; height: 36px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .hero {
+    padding: 32px 0 76px;
+  }
+  .heroimg {
+    max-width: 340px;
+  }
+  .hero .lead { margin: 16px 0 24px; }
+  .float.a { left: -4px; bottom: 50px; }
+  .float.b { right: -4px; top: 50px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .hero {
+    padding: 28px 0 64px;
+  }
+  .heroimg {
+    max-width: 300px;
+  }
+  .float {
+    padding: 9px 12px;
+    font-size: 12.5px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+  .float .ib {
+    width: 32px;
+    height: 32px;
+  }
+  .pulse {
+    width: 72px;
+    height: 72px;
+    right: 10px;
+    border-width: 4px;
+  }
+  .pulse svg.i { width: 30px; height: 30px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .hero { padding: 24px 0 56px; }
+  .heroimg { max-width: 280px; }
+  .float.a { left: 0; }
+  .float.b { right: 0; }
+  .float small { display: none; }
 }

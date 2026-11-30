@@ -26,12 +26,52 @@
   align-items: center;
 }
 
-.ph-hero h1 { font-size: clamp(32px, 4vw, 48px); }
+.ph-hero h1 { font-size: clamp(28px, 4vw, 48px); }
 .ph-hero .lead { margin: 18px 0 28px; }
 
+/* ---- Tablet: 769px – 900px ---- */
 @media (max-width: 900px) {
+  .ph-hero {
+    padding: 44px 0 64px;
+  }
   .ph-hero .w {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
+  }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .ph-hero {
+    padding: 36px 0 56px;
+  }
+  .ph-hero .lead {
+    margin: 14px 0 22px;
+  }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .ph-hero {
+    padding: 30px 0 48px;
+  }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .ph-hero {
+    padding: 24px 0 40px;
+  }
+  .ph-hero h1 { font-size: clamp(24px, 7vw, 32px); }
+  .ph-hero .lead { font-size: 15px; margin: 12px 0 18px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .ph-hero {
+    padding: 20px 0 36px;
+  }
+  .ph-hero:before {
+    display: none; /* hide decorative circle on tiny screens */
   }
 }

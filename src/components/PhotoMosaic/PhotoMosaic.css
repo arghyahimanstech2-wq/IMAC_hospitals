@@ -10,7 +10,50 @@
 .mos .a { grid-column: span 2; grid-row: span 2; }
 .mos .b { grid-row: span 2; }
 
+/* ---- Tablet: 769px – 900px ---- */
 @media (max-width: 900px) {
-  .mos { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
+  .mos {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 160px;
+    gap: 12px;
+  }
+  .mos .a { grid-column: span 2; grid-row: span 2; }
+  .mos .b { grid-row: span 1; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .mos {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 150px;
+    gap: 10px;
+  }
+  .mos .a { grid-column: span 2; grid-row: span 1; }
+  .mos .b { grid-row: span 1; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .mos {
+    grid-auto-rows: 130px;
+    gap: 8px;
+  }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .mos {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 115px;
+    gap: 8px;
+  }
   .mos .a { grid-column: span 2; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .mos {
+    grid-auto-rows: 100px;
+    gap: 6px;
+  }
 }

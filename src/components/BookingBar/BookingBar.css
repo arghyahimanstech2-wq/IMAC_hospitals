@@ -19,7 +19,71 @@
   align-items: center;
 }
 
+/* ---- Tablet: 769px – 900px ---- */
 @media (max-width: 900px) {
-  .book { padding: 0 18px; margin-top: -56px; }
-  .bookbar { grid-template-columns: 1fr; }
+  .book {
+    padding: 0 20px;
+    margin-top: -48px;
+  }
+  .bookbar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .bookbar > *:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .book {
+    margin-top: -40px;
+    padding: 0 18px;
+  }
+  .bookbar {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+    gap: 10px;
+  }
+  .bookbar > *:last-child {
+    grid-column: span 1;
+  }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .book {
+    margin-top: -32px;
+    padding: 0 16px;
+  }
+  .bookbar {
+    padding: 14px;
+    border-radius: 16px;
+  }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .book {
+    margin-top: -24px;
+    padding: 0 14px;
+  }
+  .bookbar {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .book {
+    margin-top: -20px;
+    padding: 0 12px;
+  }
+  .bookbar {
+    padding: 10px;
+    border-radius: 14px;
+  }
 }

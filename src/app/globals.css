@@ -39,8 +39,8 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.015em;
 }
 
-h1 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 600; }
-h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 600; }
+h1 { font-size: clamp(28px, 4.6vw, 56px); font-weight: 600; }
+h2 { font-size: clamp(22px, 3vw, 38px); font-weight: 600; }
 h3 { font-size: 19px; font-weight: 600; }
 h4 { font-size: 16px; font-weight: 600; }
 
@@ -65,7 +65,9 @@ svg.i {
   flex: none;
 }
 
-/* Site Frame & Section Containers */
+/* ============================================================
+   SITE FRAME & SECTION CONTAINERS
+   ============================================================ */
 .frame {
   max-width: 1360px;
   margin: 0 auto;
@@ -138,7 +140,9 @@ svg.i {
   font-size: 17px;
 }
 
-/* Global Buttons & Link Utilities */
+/* ============================================================
+   GLOBAL BUTTONS & LINK UTILITIES
+   ============================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -237,7 +241,9 @@ svg.i {
   transform: translateX(4px);
 }
 
-/* Global Form Field Utilities */
+/* ============================================================
+   GLOBAL FORM FIELD UTILITIES
+   ============================================================ */
 .fld {
   background: var(--ivory);
   border-radius: 14px;
@@ -270,7 +276,9 @@ svg.i {
   width: 100%;
 }
 
-/* Global Image Slot Helpers */
+/* ============================================================
+   GLOBAL IMAGE SLOT HELPERS
+   ============================================================ */
 .ph {
   position: relative;
   overflow: hidden;
@@ -292,11 +300,11 @@ svg.i {
   transform: scale(1.04);
 }
 
-.r43 { aspect-ratio: 4/3; }
-.r11 { aspect-ratio: 1; }
+.r43  { aspect-ratio: 4/3; }
+.r11  { aspect-ratio: 1; }
 .r169 { aspect-ratio: 16/10; }
-.r45 { aspect-ratio: 4/5; }
-.r32 { aspect-ratio: 3/2; }
+.r45  { aspect-ratio: 4/5; }
+.r32  { aspect-ratio: 3/2; }
 .r217 { aspect-ratio: 21/7; }
 
 /* Wide Banner */
@@ -306,7 +314,9 @@ svg.i {
   margin-bottom: 28px;
 }
 
-/* Global Chips & Badges */
+/* ============================================================
+   GLOBAL CHIPS & BADGES
+   ============================================================ */
 .chips {
   display: flex;
   gap: 10px;
@@ -332,7 +342,9 @@ svg.i {
   color: var(--turq);
 }
 
-/* Global Grid Utilities */
+/* ============================================================
+   GLOBAL GRID UTILITIES
+   ============================================================ */
 .grid { display: grid; gap: 24px; }
 .g2 { grid-template-columns: repeat(2, 1fr); }
 .g3 { grid-template-columns: repeat(3, 1fr); }
@@ -344,7 +356,9 @@ svg.i {
   gap: 24px;
 }
 
-/* Global Table & List Utilities */
+/* ============================================================
+   GLOBAL TABLE & LIST UTILITIES
+   ============================================================ */
 table.t {
   width: 100%;
   border-collapse: separate;
@@ -424,10 +438,83 @@ table.t td {
   font-weight: 600;
 }
 
-/* Global Responsive Base */
+/* ============================================================
+   RESPONSIVE MEDIA QUERIES — 900px → 320px
+   ============================================================ */
+
+/* ---- Tablet Large: 769px – 900px ---- */
 @media (max-width: 900px) {
-  .w { padding: 0 22px; }
-  .sec { padding: 64px 0; }
-  .g3, .g4, .g2, .two { grid-template-columns: 1fr; }
-  .banner { aspect-ratio: 16/8; }
+  .w        { padding: 0 24px; }
+  .sec      { padding: 72px 0; }
+  .g3, .g4  { grid-template-columns: repeat(2, 1fr); }
+  .g2, .two { grid-template-columns: 1fr; }
+  .banner   { aspect-ratio: 16/8; border-radius: 18px; }
+  .head     { margin-bottom: 36px; }
+  .lead     { font-size: 16px; }
+  .btn      { padding: 13px 24px; }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .w         { padding: 0 20px; }
+  .sec       { padding: 60px 0; }
+  .g3, .g4   { grid-template-columns: 1fr; }
+  .head      { margin-bottom: 28px; }
+  .head p    { font-size: 15.5px; }
+  .lead      { font-size: 15.5px; }
+  .eyebrow   { font-size: 11.5px; }
+  .chip      { padding: 8px 14px; font-size: 13px; }
+  table.t th,
+  table.t td { padding: 13px 16px; font-size: 14px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .w         { padding: 0 18px; }
+  .sec       { padding: 52px 0; }
+  .banner    { aspect-ratio: 16/9; border-radius: 14px; }
+  h3         { font-size: 17px; }
+  h4         { font-size: 15px; }
+  .btn       { padding: 12px 20px; font-size: 14px; gap: 8px; }
+  .btn.sm    { padding: 10px 16px; font-size: 13.5px; }
+  .list li   { font-size: 14.5px; }
+  .chips     { gap: 8px; margin-top: 22px; }
+  table.t th,
+  table.t td { padding: 12px 14px; font-size: 13.5px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .w          { padding: 0 16px; }
+  .sec        { padding: 44px 0; }
+  .head       { margin-bottom: 24px; }
+  .head.c     { text-align: left; }
+  .head.c .eyebrow { justify-content: flex-start; }
+  .btn        { padding: 12px 18px; font-size: 14px; }
+  .btn.full   { padding: 14px 20px; }
+  .crumb      { font-size: 12px; margin-bottom: 16px; }
+  .doc h2     { font-size: 19px; }
+  .doc p      { font-size: 14.5px; }
+}
+
+/* ---- Small Mobile: 320px – 375px ---- */
+@media (max-width: 375px) {
+  .w          { padding: 0 14px; }
+  .sec        { padding: 38px 0; }
+  h3          { font-size: 16px; }
+  h4          { font-size: 14.5px; }
+  .eyebrow    { font-size: 10.5px; letter-spacing: 0.1em; }
+  .btn        { padding: 11px 16px; font-size: 13.5px; gap: 6px; }
+  .chip       { padding: 7px 12px; font-size: 12.5px; }
+  .list li    { font-size: 14px; gap: 10px; }
+  .lead       { font-size: 15px; }
+  .banner     { border-radius: 12px; }
+}
+
+/* ---- Minimum Width (320px) ---- */
+@media (max-width: 320px) {
+  .w          { padding: 0 12px; }
+  .sec        { padding: 32px 0; }
+  .btn        { padding: 10px 14px; font-size: 13px; }
+  .g3, .g4, .g2, .two { grid-template-columns: 1fr; gap: 14px; }
 }

@@ -39,36 +39,42 @@
   transition: all 0.2s ease;
 }
 
-.blog-share-btn svg.i {
-  width: 15px;
-  height: 15px;
+.blog-share-btn svg.i { width: 15px; height: 15px; }
+
+.blog-share-btn:hover { transform: translateY(-2px); border-color: var(--forest); }
+.blog-share-btn.wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
+.blog-share-btn.in:hover { background: #0077b5; border-color: #0077b5; color: #fff; }
+.blog-share-btn.tw:hover { background: #111111; border-color: #111111; color: #fff; }
+.blog-share-btn.copy.copied { background: var(--turq); border-color: var(--turq); color: #ffffff; }
+
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .blog-share-bar { gap: 12px; }
+  .blog-share-btn { padding: 7px 12px; font-size: 12.5px; }
 }
 
-.blog-share-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--forest);
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .blog-share-bar { gap: 10px; padding: 14px 0; }
+  .blog-share-btn { padding: 6px 12px; font-size: 12.5px; }
 }
 
-.blog-share-btn.wa:hover {
-  background: #25d366;
-  border-color: #25d366;
-  color: #fff;
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .blog-share-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .blog-share-btns { gap: 6px; }
+  .blog-share-btn { padding: 6px 11px; font-size: 12px; }
+  .blog-share-btn:hover { transform: none; }
 }
 
-.blog-share-btn.in:hover {
-  background: #0077b5;
-  border-color: #0077b5;
-  color: #fff;
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .blog-share-label { font-size: 12px; }
+  .blog-share-btn { padding: 6px 10px; font-size: 11.5px; gap: 5px; }
+  .blog-share-btn svg.i { width: 13px; height: 13px; }
 }
 
-.blog-share-btn.tw:hover {
-  background: #111111;
-  border-color: #111111;
-  color: #fff;
-}
-
-.blog-share-btn.copy.copied {
-  background: var(--turq);
-  border-color: var(--turq);
-  color: #ffffff;
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .blog-share-btn { padding: 5px 9px; font-size: 11px; }
 }

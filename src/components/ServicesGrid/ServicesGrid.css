@@ -49,3 +49,62 @@
 .card.f p {
   margin-bottom: 0;
 }
+
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .card .body {
+    padding: 20px 22px 24px;
+  }
+  .ib {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+}
+
+/* ---- Tablet Portrait: 601px – 768px ---- */
+@media (max-width: 768px) {
+  .card .body {
+    padding: 18px 20px 22px;
+  }
+  .card p { font-size: 14px; }
+  .card.f { padding: 22px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .card {
+    border-radius: 16px;
+  }
+  .card .body {
+    padding: 16px 18px 20px;
+  }
+  .ib {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .card.f { padding: 18px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .card {
+    border-radius: 14px;
+  }
+  .card .body {
+    padding: 14px 16px 18px;
+  }
+  .card p { font-size: 13.5px; }
+  .ib { width: 40px; height: 40px; border-radius: 11px; }
+  .card:hover { transform: none; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .card { border-radius: 12px; }
+  .card .body { padding: 12px 14px 16px; }
+  .ib { width: 36px; height: 36px; border-radius: 10px; margin-bottom: 10px; }
+}

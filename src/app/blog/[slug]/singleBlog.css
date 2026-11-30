@@ -20,10 +20,11 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .single-blog-h1 {
-  font-size: clamp(28px, 3.8vw, 44px);
+  font-size: clamp(24px, 3.8vw, 44px);
   line-height: 1.25;
   color: var(--forest);
   margin-bottom: 18px;
@@ -57,9 +58,7 @@
   color: var(--forest);
 }
 
-.single-blog-author-name strong {
-  font-weight: 600;
-}
+.single-blog-author-name strong { font-weight: 600; }
 
 .single-blog-date-line {
   font-size: 12.5px;
@@ -108,7 +107,7 @@
   font-style: italic;
 }
 
-/* Key Takeaways Box (HubSpot Summary Box) */
+/* Key Takeaways Box */
 .blog-key-takeaways {
   background: rgba(0, 153, 153, 0.05);
   border: 1.5px solid var(--turq);
@@ -124,15 +123,8 @@
   margin-bottom: 16px;
 }
 
-.blog-takeaways-icon {
-  font-size: 22px;
-}
-
-.blog-takeaways-header h3 {
-  font-size: 19px;
-  color: var(--forest);
-  margin: 0;
-}
+.blog-takeaways-icon   { font-size: 22px; }
+.blog-takeaways-header h3 { font-size: 19px; color: var(--forest); margin: 0; }
 
 .blog-takeaways-list {
   list-style: none;
@@ -172,7 +164,7 @@
 }
 
 .single-blog-section h2 {
-  font-size: clamp(23px, 2.6vw, 30px);
+  font-size: clamp(20px, 2.6vw, 30px);
   color: var(--forest);
   margin-bottom: 18px;
   letter-spacing: -0.01em;
@@ -216,16 +208,9 @@
   margin: 28px 0;
 }
 
-.blog-diagnostic-card h4 {
-  font-size: 17px;
-  color: var(--forest);
-  margin-bottom: 16px;
-}
+.blog-diagnostic-card h4 { font-size: 17px; color: var(--forest); margin-bottom: 16px; }
 
-.blog-diagnostic-items {
-  display: grid;
-  gap: 14px;
-}
+.blog-diagnostic-items { display: grid; gap: 14px; }
 
 .blog-diagnostic-row {
   background: #ffffff;
@@ -234,17 +219,8 @@
   padding: 14px 18px;
 }
 
-.blog-diagnostic-q {
-  font-size: 14.5px;
-  color: var(--forest);
-  margin-bottom: 6px;
-}
-
-.blog-diagnostic-a {
-  font-size: 14px;
-  color: var(--teal);
-  font-weight: 500;
-}
+.blog-diagnostic-q { font-size: 14.5px; color: var(--forest); margin-bottom: 6px; }
+.blog-diagnostic-a { font-size: 14px; color: var(--teal); font-weight: 500; }
 
 /* In-Content Callout */
 .blog-prose-callout {
@@ -258,32 +234,80 @@
   align-items: flex-start;
 }
 
-.blog-callout-icon {
-  font-size: 28px;
-  line-height: 1;
+.blog-callout-icon { font-size: 28px; line-height: 1; }
+.blog-callout-content h4 { font-size: 18px; color: var(--forest); margin-bottom: 6px; }
+.blog-callout-content p  { font-size: 14.5px; line-height: 1.55; color: #555d58; margin: 0; }
+
+/* ---- Tablet: 769px – 900px ---- */
+@media (max-width: 900px) {
+  .single-blog-article { padding-bottom: 56px; }
+  .single-blog-header  { padding: 40px 0 24px; }
+  .single-blog-subtitle { font-size: 17px; margin-bottom: 22px; }
+  .single-blog-featured-img-wrap { margin-top: 32px; margin-bottom: 28px; }
+  .blog-key-takeaways  { padding: 24px 28px; margin: 28px 0; }
+  .single-blog-section { margin: 36px 0; }
 }
 
-.blog-callout-content h4 {
-  font-size: 18px;
-  color: var(--forest);
-  margin-bottom: 6px;
-}
-
-.blog-callout-content p {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: #555d58;
-  margin: 0;
-}
-
+/* ---- Tablet Portrait: 601px – 768px ---- */
 @media (max-width: 768px) {
-  .single-blog-header {
-    padding: 36px 0 20px;
+  .single-blog-header  { padding: 32px 0 20px; }
+  .single-blog-subtitle { font-size: 16px; margin-bottom: 18px; }
+  .single-blog-prose   { font-size: 15.5px; line-height: 1.72; }
+  .blog-key-takeaways  { padding: 20px 22px; border-radius: 14px; }
+  .blog-takeaways-header h3 { font-size: 17px; }
+  .blog-takeaways-list li { font-size: 14.5px; }
+  .single-blog-section h2 { margin-bottom: 14px; }
+  .blog-prose-callout  { padding: 20px 22px; gap: 14px; }
+  .blog-callout-content h4 { font-size: 16px; }
+  .blog-diagnostic-card { padding: 20px 22px; }
+  .single-blog-featured-img { border-radius: 14px; }
+}
+
+/* ---- Large Mobile: 481px – 600px ---- */
+@media (max-width: 600px) {
+  .single-blog-article { padding-bottom: 44px; }
+  .single-blog-header  { padding: 28px 0 16px; }
+  .single-blog-subtitle { font-size: 15.5px; }
+  .single-blog-prose   { font-size: 15px; }
+  .single-blog-section { margin: 28px 0; }
+  .single-blog-featured-img-wrap { margin-top: 24px; margin-bottom: 20px; }
+  .single-blog-featured-img { border-radius: 12px; }
+  .blog-key-takeaways  { padding: 18px 20px; margin: 22px 0; border-radius: 12px; }
+  .blog-prose-callout  { padding: 18px 20px; gap: 12px; border-radius: 0 12px 12px 0; }
+  .blog-callout-icon   { font-size: 22px; }
+  .blog-diagnostic-card { padding: 18px 20px; border-radius: 12px; }
+  .blog-review-badge   { font-size: 12px; padding: 5px 12px; }
+}
+
+/* ---- Standard Mobile: 376px – 480px ---- */
+@media (max-width: 480px) {
+  .single-blog-header  { padding: 22px 0 14px; }
+  .single-blog-subtitle { font-size: 15px; margin-bottom: 14px; }
+  .single-blog-prose   { font-size: 14.5px; line-height: 1.68; }
+  .single-blog-section { margin: 24px 0; }
+  .blog-takeaways-header h3 { font-size: 16px; }
+  .blog-takeaways-list li { font-size: 14px; gap: 10px; }
+  .blog-prose-list li  { font-size: 14.5px; gap: 10px; }
+  .blog-key-takeaways  { padding: 16px 18px; }
+  .blog-prose-callout  {
+    flex-direction: column;
+    padding: 16px 18px;
+    gap: 10px;
   }
-  .blog-key-takeaways {
-    padding: 20px 22px;
-  }
-  .single-blog-prose {
-    font-size: 15.5px;
-  }
+  .blog-diagnostic-card { padding: 16px 18px; }
+  .single-blog-review-badge { display: none; }
+  .single-blog-author-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ---- Small Mobile: ≤ 375px ---- */
+@media (max-width: 375px) {
+  .single-blog-article { padding-bottom: 36px; }
+  .single-blog-header  { padding: 18px 0 12px; }
+  .single-blog-subtitle { font-size: 14.5px; }
+  .single-blog-prose   { font-size: 14px; }
+  .blog-key-takeaways  { padding: 14px 16px; border-radius: 10px; }
+  .blog-prose-callout  { padding: 14px 16px; border-radius: 0 10px 10px 0; }
+  .blog-diagnostic-card { padding: 14px 16px; border-radius: 10px; }
+  .blog-diagnostic-q   { font-size: 14px; }
+  .blog-diagnostic-row { padding: 12px 14px; }
 }
