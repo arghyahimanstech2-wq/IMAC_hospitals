@@ -36,7 +36,8 @@ export default function BlogAuthorBio({ author, reviewer }) {
           <div className="blog-reviewer-text">
             <strong>Medically Reviewed &amp; Fact-Checked</strong>
             <span>
-              Reviewed by <b>{reviewer.name}</b> ({reviewer.role}) following clinical guidelines.
+              Reviewed by <b>{reviewer.name}</b>
+              {reviewer.role ? ` (${reviewer.role})` : ''} following clinical guidelines.
             </span>
           </div>
         </div>

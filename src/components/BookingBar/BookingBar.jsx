@@ -5,21 +5,44 @@ import './BookingBar.css';
 import { IconArrowRight } from '@/components/Icons';
 import { SERVICES, AREAS } from '@/data/siteData';
 import { useToast } from '@/components/Toast';
+import { submitPublicLead } from '@/lib/api';
 
 export default function BookingBar() {
   const { showToast } = useToast();
   const [service, setService] = useState(SERVICES[0]);
   const [area, setArea] = useState(AREAS[0]);
   const [phone, setPhone] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!phone) {
+    if (!phone.trim()) {
       alert('Please provide your mobile number so our coordinator can contact you.');
       return;
     }
-    showToast(`Request received! We will call you regarding ${service} in ${area}.`);
-    setPhone('');
+
+    setSubmitting(true);
+    try {
+      const res = await submitPublicLead({
+        name: 'Quick Callback Enquiry',
+        phone: phone.trim(),
+        service,
+        area,
+        source: 'Website form',
+        message: `Quick callback bar request for ${service} in ${area}`,
+      });
+      const ref = res?.response?.ref;
+      showToast(
+        ref
+          ? `Request ${ref} received! We will call you regarding ${service} in ${area}.`
+          : `Request received! We will call you regarding ${service} in ${area}.`
+      );
+      setPhone('');
+    } catch (err) {
+      showToast(err.message || 'Could not submit request. Please call +91 74997 86044.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -30,6 +53,7 @@ export default function BookingBar() {
           <select
             value={service}
             onChange={(e) => setService(e.target.value)}
+            disabled={submitting}
           >
             {SERVICES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -42,6 +66,7 @@ export default function BookingBar() {
           <select
             value={area}
             onChange={(e) => setArea(e.target.value)}
+            disabled={submitting}
           >
             {AREAS.map((a) => (
               <option key={a} value={a}>{a}</option>
@@ -57,11 +82,12 @@ export default function BookingBar() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91"
+            disabled={submitting}
           />
         </div>
 
-        <button type="submit" className="btn s">
-          Request callback
+        <button type="submit" className="btn s" disabled={submitting}>
+          {submitting ? 'Sending…' : 'Request callback'}
           <IconArrowRight />
         </button>
       </form>

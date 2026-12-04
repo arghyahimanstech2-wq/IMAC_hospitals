@@ -3,7 +3,7 @@ import './BlogTable.css';
 import { IconCheck } from '@/components/Icons';
 
 export default function BlogTable({ tableData }) {
-  if (!tableData || !tableData.headers || !tableData.rows) return null;
+  if (!tableData || !tableData.headers?.length || !tableData.rows?.length) return null;
 
   return (
     <div className="blog-table-container">

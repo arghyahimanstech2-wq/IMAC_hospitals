@@ -12,6 +12,9 @@ import FaqSection from '@/components/FaqSection';
 import CtaSection from '@/components/CtaSection';
 import JsonLd from '@/components/JsonLd';
 import { FAQS, getImageUrl } from '@/data/siteData';
+import { fetchPublicSiteData } from '@/lib/api';
+
+export const revalidate = 60;
 
 export const metadata = {
   title: 'IMAC At Home — Nurses & Attendants at Home in Mumbai, Thane & Navi Mumbai',
@@ -21,12 +24,16 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const siteData = await fetchPublicSiteData();
+  const homePlans = siteData?.settings?.homePlans?.length ? siteData.settings.homePlans : undefined;
+  const homeFaqs = siteData?.settings?.faqs?.home?.length ? siteData.settings.faqs.home : FAQS.home;
+
   return (
     <>
       <JsonLd
         type="FAQPage"
-        faqItems={FAQS.home}
+        faqItems={homeFaqs}
       />
 
       <Hero />
@@ -43,7 +50,7 @@ export default function HomePage() {
 
       <StepsSection />
       <CarouselSection />
-      <PlansSection />
+      <PlansSection plans={homePlans} />
 
       {/* Area Banner & Grid */}
       <section className="sec">
@@ -59,7 +66,7 @@ export default function HomePage() {
         <AreaLinksSection bgClass="" />
       </section>
 
-      <FaqSection items={FAQS.home} />
+      <FaqSection items={homeFaqs} />
       <CtaSection />
     </>
   );

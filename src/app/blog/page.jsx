@@ -2,8 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 import BlogCard from '@/components/BlogCard';
 import CtaSection from '@/components/CtaSection';
-import { BLOG_CATEGORIES, BLOG_POSTS, getBlogPosts } from '@/data/blogData';
+import { getBlogCategoriesFromPosts, getBlogPosts } from '@/data/blogData';
 import './blog.css';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'Healthcare & Caregiving Blog | IMAC At Home Mumbai',
@@ -32,7 +34,12 @@ export const metadata = {
 export default async function BlogIndexPage({ searchParams }) {
   const resolvedParams = searchParams ? await searchParams : {};
   const currentCategory = resolvedParams?.category || 'All';
-  const posts = await getBlogPosts({ category: currentCategory });
+  const allPosts = await getBlogPosts();
+  const categories = getBlogCategoriesFromPosts(allPosts);
+  const posts =
+    currentCategory === 'All'
+      ? allPosts
+      : allPosts.filter((p) => p.category?.toLowerCase() === currentCategory.toLowerCase());
 
   const featuredPost = posts.find((p) => p.featured) || posts[0];
   const listPosts = posts.filter((p) => p.id !== featuredPost?.id);
@@ -56,8 +63,10 @@ export default async function BlogIndexPage({ searchParams }) {
 
           {/* Category Tabs */}
           <nav className="blog-cat-nav" aria-label="Blog categories">
-            {BLOG_CATEGORIES.map((cat) => {
-              const isActive = (cat === 'All' && (!currentCategory || currentCategory === 'All')) || currentCategory === cat;
+            {categories.map((cat) => {
+              const isActive =
+                (cat === 'All' && (!currentCategory || currentCategory === 'All')) ||
+                currentCategory.toLowerCase() === cat.toLowerCase();
               const href = cat === 'All' ? '/blog' : `/blog?category=${encodeURIComponent(cat)}`;
 
               return (
@@ -105,10 +114,16 @@ export default async function BlogIndexPage({ searchParams }) {
             </div>
           ) : (
             <div className="blog-empty-state">
-              <p>No articles found under this category. Check back soon!</p>
-              <Link href="/blog" className="btn s sm">
-                View all articles
-              </Link>
+              <p>
+                {currentCategory === 'All'
+                  ? 'No articles published yet. Check back soon!'
+                  : 'No articles found under this category. Check back soon!'}
+              </p>
+              {currentCategory !== 'All' && (
+                <Link href="/blog" className="btn s sm">
+                  View all articles
+                </Link>
+              )}
             </div>
           )}
         </div>

@@ -9,14 +9,39 @@ import BlogShareBar from '@/components/BlogShareBar';
 import BlogCard from '@/components/BlogCard';
 import CtaSection from '@/components/CtaSection';
 import { IconClock, IconCheck, IconShield, IconPhone } from '@/components/Icons';
-import { BLOG_POSTS, getBlogPostBySlug, getRelatedPosts } from '@/data/blogData';
+import { getBlogPostBySlug, getBlogPosts, getRelatedPosts } from '@/data/blogData';
 import './singleBlog.css';
 
-export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
-    slug: post.slug,
-  }));
+function renderInlineMarkdown(text = '') {
+  const str = String(text || '');
+  const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+  const parts = str.split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const safeHref = /^(https?:\/\/|\/|tel:|mailto:)/i.test(href.trim()) ? href.trim() : '#';
+      const isExternal = /^https?:\/\//i.test(safeHref);
+      return (
+        <a
+          key={idx}
+          href={safeHref}
+          {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {label}
+        </a>
+      );
+    }
+    return part;
+  });
 }
+
+export const dynamic = 'force-dynamic';
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -27,19 +52,22 @@ export async function generateMetadata({ params }) {
   }
 
   const postUrl = `https://imacathome.com/blog/${slug}`;
+  const rawTitle = post.metaT || `${post.title} | IMAC At Home Care Guide`;
+  const metaTitle = rawTitle.replace(/\s*\|\s*IMAC At Home\s*$/i, '');
+  const metaDescription = post.metaD || post.excerpt;
 
   return {
-    title: `${post.title} | IMAC At Home Care Guide`,
-    description: post.excerpt,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: postUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       url: postUrl,
       type: 'article',
-      publishedTime: post.publishDate,
+      publishedTime: post.isoDate || post.publishDate,
       modifiedTime: post.updatedDate,
       authors: [post.author?.name],
       images: [
@@ -53,8 +81,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
+      title: metaTitle,
+      description: metaDescription,
       images: [post.coverImage],
     },
   };
@@ -78,8 +106,8 @@ export default async function SingleBlogPage({ params }) {
     headline: post.title,
     description: post.excerpt,
     image: post.coverImage,
-    datePublished: post.publishDate,
-    dateModified: post.updatedDate || post.publishDate,
+    datePublished: post.isoDate || post.publishDate,
+    dateModified: post.updatedDate || post.isoDate || post.publishDate,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': articleUrl,
@@ -176,10 +204,13 @@ export default async function SingleBlogPage({ params }) {
                   <div className="single-blog-author-name">
                     Written by <strong>{post.author?.name}</strong>
                   </div>
-                  <div className="single-blog-date-line">
-                    Published on {post.publishDate}
-                    {post.updatedDate && ` · Updated on ${post.updatedDate}`}
-                  </div>
+                  {(post.publishDate || post.updatedDate) && (
+                    <div className="single-blog-date-line">
+                      {post.publishDate && `Published on ${post.publishDate}`}
+                      {post.publishDate && post.updatedDate && ' · '}
+                      {post.updatedDate && `Updated on ${post.updatedDate}`}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -247,7 +278,7 @@ export default async function SingleBlogPage({ params }) {
                 <h2>{section.heading}</h2>
 
                 {section.paragraphs?.map((p, pIdx) => (
-                  <p key={pIdx}>{p}</p>
+                  <p key={pIdx}>{renderInlineMarkdown(p)}</p>
                 ))}
 
                 {section.bulletPoints && (
@@ -255,7 +286,7 @@ export default async function SingleBlogPage({ params }) {
                     {section.bulletPoints.map((item, bIdx) => (
                       <li key={bIdx}>
                         <IconCheck />
-                        <span>{item}</span>
+                        <span>{renderInlineMarkdown(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -282,7 +313,7 @@ export default async function SingleBlogPage({ params }) {
             ))}
 
             {/* In-Article Comparison / Data Table */}
-            {post.tableData && (
+            {post.tableData?.headers?.length > 0 && post.tableData?.rows?.length > 0 && (
               <section id="comparison-table" className="single-blog-section">
                 <h2>Comparison Table</h2>
                 <BlogTable tableData={post.tableData} />

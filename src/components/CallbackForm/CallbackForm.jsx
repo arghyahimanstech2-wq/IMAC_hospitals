@@ -5,6 +5,7 @@ import './CallbackForm.css';
 import { IconArrowRight } from '@/components/Icons';
 import { SERVICES, AREAS } from '@/data/siteData';
 import { useToast } from '@/components/Toast';
+import { submitPublicLead } from '@/lib/api';
 
 export default function CallbackForm({
   title = 'Request a callback',
@@ -16,21 +17,40 @@ export default function CallbackForm({
   const [mobile, setMobile] = useState('');
   const [service, setService] = useState(defaultService);
   const [area, setArea] = useState(defaultArea);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!mobile) {
+    if (!mobile.trim()) {
       alert('Please enter your mobile number so our care team can call you.');
       return;
     }
-    setSubmitted(true);
-    showToast(`Thank you ${fullName || 'there'}! A care coordinator will call you regarding ${service} in ${area}.`);
-    setTimeout(() => {
+
+    setSubmitting(true);
+    try {
+      const res = await submitPublicLead({
+        name: fullName.trim() || 'Website Enquiry',
+        phone: mobile.trim(),
+        service,
+        area,
+        source: 'Website form',
+      });
+      const ref = res?.response?.ref || 'received';
+      setSubmittedRef(ref);
+      showToast(
+        `Thank you ${fullName || 'there'}! Ref ${ref}: a care coordinator will call you regarding ${service} in ${area}.`
+      );
       setFullName('');
       setMobile('');
-      setSubmitted(false);
-    }, 3500);
+      setTimeout(() => {
+        setSubmittedRef('');
+      }, 5000);
+    } catch (err) {
+      showToast(err.message || 'Could not submit request. Please call +91 74997 86044.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -46,6 +66,7 @@ export default function CallbackForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Full name"
+            disabled={submitting}
           />
         </div>
 
@@ -57,6 +78,7 @@ export default function CallbackForm({
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             placeholder="+91 98765 43210"
+            disabled={submitting}
           />
         </div>
 
@@ -65,6 +87,7 @@ export default function CallbackForm({
           <select
             value={service}
             onChange={(e) => setService(e.target.value)}
+            disabled={submitting}
           >
             {SERVICES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -77,6 +100,7 @@ export default function CallbackForm({
           <select
             value={area}
             onChange={(e) => setArea(e.target.value)}
+            disabled={submitting}
           >
             {AREAS.map((a) => (
               <option key={a} value={a}>{a}</option>
@@ -84,8 +108,12 @@ export default function CallbackForm({
           </select>
         </div>
 
-        <button type="submit" className="btn p">
-          {submitted ? 'Request Received' : 'Request callback'}
+        <button type="submit" className="btn p" disabled={submitting}>
+          {submitting
+            ? 'Submitting…'
+            : submittedRef
+            ? `Request Received (${submittedRef})`
+            : 'Request callback'}
           <IconArrowRight style={{ marginLeft: 6 }} />
         </button>
 

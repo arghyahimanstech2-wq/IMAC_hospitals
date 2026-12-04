@@ -1,9 +1,16 @@
 import { AREAS } from '@/data/siteData';
-import { BLOG_POSTS } from '@/data/blogData';
+import { getBlogPosts } from '@/data/blogData';
 
-export default function sitemap() {
+function toSafeIsoDate(value, fallback) {
+  if (!value) return fallback;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? fallback : parsed.toISOString();
+}
+
+export default async function sitemap() {
   const baseUrl = 'https://imacathome.com';
   const currentDate = new Date().toISOString();
+  const blogPosts = await getBlogPosts();
 
   const routes = [
     {
@@ -54,9 +61,9 @@ export default function sitemap() {
       changeFrequency: 'daily',
       priority: 0.85,
     },
-    ...BLOG_POSTS.map((post) => ({
+    ...blogPosts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.updatedDate ? new Date(post.updatedDate).toISOString() : currentDate,
+      lastModified: toSafeIsoDate(post.updatedDate || post.isoDate || post.publishDate, currentDate),
       changeFrequency: 'monthly',
       priority: 0.75,
     })),
