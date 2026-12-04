@@ -20,11 +20,35 @@ function formatDisplayDate(dateStr = '') {
   return dateStr;
 }
 
+function extractMarkdownTable(body = '') {
+  const blocks = String(body || '').replace(/\r\n/g, '\n').split(/\n{2,}/);
+  for (const block of blocks) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (lines.length >= 2 && lines[0].includes('|') && /^[\s|:-]+$/.test(lines[1])) {
+      const splitRow = (line) =>
+        line.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const headers = splitRow(lines[0]);
+      const rows = lines.slice(2).map(splitRow);
+      if (headers.length > 0 && rows.length > 0) {
+        return { caption: 'Comparison Table', headers, rows };
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Convert simple CMS Markdown body into structured contentSections & TOC.
  */
 function markdownToSections(body = '') {
-  const lines = String(body || '').replace(/\r\n/g, '\n').split('\n');
+  const cleanedBlocks = String(body || '')
+    .replace(/\r\n/g, '\n')
+    .split(/\n{2,}/)
+    .filter((block) => {
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      return !(lines.length >= 2 && lines[0].includes('|') && /^[\s|:-]+$/.test(lines[1]));
+    });
+  const lines = cleanedBlocks.join('\n\n').split('\n');
   const sections = [];
   let current = { id: 'overview', heading: 'Overview', paragraphs: [], bulletPoints: [] };
   let hasExplicitSection = false;
@@ -108,17 +132,28 @@ function normalizeBackendPost(post) {
     post.tableData.headers.length > 0 &&
     Array.isArray(post.tableData?.rows) &&
     post.tableData.rows.length > 0;
+  const parsedMdTable = !hasValidTable && post.body ? extractMarkdownTable(post.body) : null;
+  const resolvedTableData = hasValidTable ? post.tableData : parsedMdTable;
 
-  const authorObj = post.authorProfile?.name
-    ? post.authorProfile
-    : typeof post.author === 'object' && post.author?.name
-      ? post.author
-      : {
-        name: post.author || 'IMAC Clinical Team',
-        role: 'Home Healthcare Editorial',
-        avatar: post.authorAvatar || null,
-        bio: 'Clinical guidance reviewed by IMAC At Home coordinators and registered nurses.',
-      };
+  const authorObj = {
+    name:
+      post.authorProfile?.name ||
+      (typeof post.author === 'object' ? post.author?.name : post.author) ||
+      'IMAC Clinical Team',
+    role:
+      post.authorProfile?.role ||
+      (typeof post.author === 'object' ? post.author?.role : '') ||
+      'Home Healthcare Editorial',
+    avatar:
+      post.authorProfile?.avatar ||
+      (typeof post.author === 'object' ? post.author?.avatar : '') ||
+      post.authorAvatar ||
+      null,
+    bio:
+      post.authorProfile?.bio ||
+      (typeof post.author === 'object' ? post.author?.bio : '') ||
+      'Clinical guidance reviewed by IMAC At Home coordinators and registered nurses.',
+  };
 
   return {
     id: post._id || post.id || post.slug,
@@ -144,7 +179,7 @@ function normalizeBackendPost(post) {
     author: authorObj,
     reviewer: post.reviewer?.name ? post.reviewer : null,
     keyTakeaways: Array.isArray(post.keyTakeaways) ? post.keyTakeaways.filter(Boolean) : [],
-    tableData: hasValidTable ? post.tableData : null,
+    tableData: resolvedTableData,
     relatedPostSlugs: Array.isArray(post.relatedPostSlugs) ? post.relatedPostSlugs : [],
     contentSections,
     tableOfContents,
